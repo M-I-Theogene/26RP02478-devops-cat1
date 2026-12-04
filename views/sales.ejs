@@ -1,0 +1,290 @@
+<% function fmtDate(d) { if(!d) return '-'; var dt = new Date(d); var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return dt.getDate() + ' ' + months[dt.getMonth()]; } %>
+<% var now = new Date(); %>
+<% var monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December']; %>
+<% var profit = salesStats ? (salesStats.totalRevenue - salesStats.totalExpenses) : 0; %>
+<% var catPills = {'Feed & Fodder':'p-vi', 'Vet & Medicines':'p-bl', 'Labor':'p-go', 'Utilities':'p-am', 'Maintenance':'p-am', 'Other':'p-flat'}; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1A11">
+<title>Sales & Accounting — HerdHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="sales">
+
+<aside class="sidebar">
+  <div class="s-head">
+    <a class="logo" href="/">
+      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3.6 4.2 6 7.2 6 10.2a6 6 0 0 1-12 0C6 9.2 8.4 6.2 12 2Z"/></svg></span>
+      <span class="logo-text"><strong>HerdHub</strong><small>Meadow</small></span>
+    </a>
+  </div>
+  <nav class="s-nav">
+    <span class="s-label">Overview</span>
+    <a class="s-item" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a>
+    <span class="s-label">Operations</span>
+    <a class="s-item" href="/herd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.4-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.6 4 3 5.5l7 7Z"/><path d="M3.5 12h4l1.5-2 2 4 1.5-2h4"/></svg>Herd & Health<span class="s-badge">2</span></a>
+    <a class="s-item" href="/milk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l2.5 6H5.5L8 2Z"/><path d="M6 8v9.5A4.5 4.5 0 0 0 10.5 22h3A4.5 4.5 0 0 0 18 17.5V8"/><path d="M9.5 13h5"/></svg>Milk Production</a>
+    <a class="s-item" href="/inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v-9a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7.5v9a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>Inventory & Feed</a>
+    <a class="s-item active" href="/sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Sales & Accounting</a>
+    <span class="s-label">System</span>
+    <a class="s-item" href="/settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03Z"/></svg>Settings</a>
+  </nav>
+  <div class="s-foot">
+    <div class="s-user"><span class="s-ava"><%= user.username.slice(0, 2).toUpperCase() %></span><span><b><%= user.username %></b><span>Farm Manager</span></span></div>
+    <form action="/logout" method="post"><button class="s-logout" type="submit">Sign out</button></form>
+  </div>
+</aside>
+
+<div class="main">
+
+<header class="topbar">
+  <div>
+    <span class="crumb"><b>HerdHub</b><span class="sep">/</span>Sales & Accounting</span>
+    <h1>Sales & Accounting</h1>
+  </div>
+  <div class="top-actions">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Search buyers, invoices…"></label>
+    <button class="btn btn-ghost" onclick="DP.openModal('m-exp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg><span class="lbl">Add Expense</span></button>
+    <button class="btn btn-primary" onclick="DP.openModal('m-sale')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Record Sale</span></button>
+  </div>
+</header>
+
+<div class="page-head">
+  <div><h2>Financial Overview</h2><p>Income, expenses and net profit this month.</p></div>
+  <div class="head-actions">
+    <div class="seg"><button class="active">This Month</button></div>
+  </div>
+</div>
+
+<div class="hero mb" data-reveal style="--i:0">
+  <div class="hero-main">
+    <span class="hero-date"><%= monthNames[now.getMonth()] %> <%= now.getFullYear() %></span>
+    <h2><span class="hero-val num">RWF <%= Math.round(profit).toLocaleString('en-RW') %></span> net profit</h2>
+    <p class="hero-sub">Revenue minus all farm expenses</p>
+    <div class="hero-chips">
+      <span class="hchip in"><span class="hchip-dot hdot-in"></span>Income <b>RWF <%= Math.round(salesStats ? salesStats.totalRevenue : 0).toLocaleString('en-RW') %></b></span>
+      <span class="hchip out"><span class="hchip-dot hdot-out"></span>Expenses <b>RWF <%= Math.round(salesStats ? salesStats.totalExpenses : 0).toLocaleString('en-RW') %></b></span>
+    </div>
+  </div>
+</div>
+
+<div class="grid g4 mb">
+  <div class="kpi" data-reveal style="--i:1">
+    <div class="kpi-top"><span class="kpi-label">Milk Sales</span><span class="kpi-ic ic-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= salesStats ? salesStats.totalRevenue : 0 %>" data-prefix="RWF ">0</div>
+    <div class="kpi-foot"><span class="pill p-flat">Total revenue</span></div>
+  </div>
+  <div class="kpi" data-reveal style="--i:2">
+    <div class="kpi-top"><span class="kpi-label">Expenses</span><span class="kpi-ic ic-re"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10M17 7v10H7"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= salesStats ? salesStats.totalExpenses : 0 %>" data-prefix="RWF ">0</div>
+    <div class="kpi-foot"><span class="pill p-flat">Total expenses</span></div>
+  </div>
+  <div class="kpi" data-reveal style="--i:3">
+    <div class="kpi-top"><span class="kpi-label">Net Profit</span><span class="kpi-ic ic-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= profit %>" data-prefix="RWF ">0</div>
+    <div class="kpi-foot"><span class="pill p-up">Revenue - Expenses</span></div>
+  </div>
+  <div class="kpi" data-reveal style="--i:4">
+    <div class="kpi-top"><span class="kpi-label">Active Buyers</span><span class="kpi-ic ic-bl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.3-2.7-6-6-6a7.7 7.7 0 0 0-2 .2"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= salesStats ? salesStats.buyers : 0 %>">0</div>
+    <div class="kpi-foot"><span class="pill p-flat">Unique buyers</span></div>
+  </div>
+</div>
+
+<div class="grid g2 mb">
+  <div class="card" data-reveal style="--i:5">
+    <div class="card-h">
+      <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>Profit Trend</h3><p class="card-sub">Revenue vs expenses over time</p></div>
+    </div>
+    <div class="card-b"><div class="chart"><canvas id="cProfit"></canvas></div></div>
+  </div>
+  <div class="card" data-reveal style="--i:6">
+    <div class="card-h">
+      <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>Expense Breakdown</h3><p class="card-sub">Where money went</p></div>
+    </div>
+    <div class="card-b donut-b">
+      <div class="donut-wrap"><canvas id="cExp"></canvas><div class="donut-c"><strong class="num">RWF <%= Math.round(salesStats ? salesStats.totalExpenses : 0).toLocaleString('en-RW') %></strong><span>total expenses</span></div></div>
+      <div class="stats">
+        <% if (expStats && expStats.byCategory && expStats.byCategory.length) { expStats.byCategory.forEach(function(e, i) { %>
+        <% var dotColors = ['d-vi','d-bl','d-go','d-am','d-re','d-em']; %>
+        <% var cssVar = ['violet','blue','gold','amber','red','brand']; %>
+        <div class="stat"><span><i class="dot <%= dotColors[i % dotColors.length] %>"></i><%= e.category %></span><b class="num" style="color:var(--<%= cssVar[i % cssVar.length] %>)">RWF <%= Math.round(e.total).toLocaleString('en-RW') %></b></div>
+        <% }); } else { %>
+        <div class="stat"><span>No expenses recorded</span></div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid ledger-grid mb">
+  <div class="card" data-reveal style="--i:7">
+    <div class="card-h">
+      <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Sales Ledger</h3><p class="card-sub"><%= sales ? sales.length : 0 %> sales recorded</p></div>
+      <button class="btn btn-ghost btn-sm" onclick="DP.openModal('m-sale')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Record sale</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Buyer</th><th>Liters</th><th>Rate</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+          <% if (sales && sales.length) { sales.forEach(function(s) { %>
+          <tr>
+            <td><strong><%= s.buyer %></strong></td>
+            <td class="num"><%= s.liters.toLocaleString() %></td>
+            <td class="num">RWF <%= Math.round(s.rate_per_liter).toLocaleString('en-RW') %>/L</td>
+            <td class="num"><strong>RWF <%= Math.round(s.amount).toLocaleString('en-RW') %></strong></td>
+            <td><%= fmtDate(s.date) %></td>
+            <td><span class="pill <%= s.status === 'Paid' ? 'p-em' : s.status === 'Pending' ? 'p-am' : 'p-bl' %>"><span class="dot"></span><%= s.status %></span></td>
+          </tr>
+          <% }); } else { %>
+          <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:32px">No sales recorded yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" data-reveal style="--i:8">
+    <div class="card-h">
+      <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Expense Ledger</h3><p class="card-sub"><%= expenses ? expenses.length : 0 %> expenses recorded</p></div>
+      <button class="btn btn-ghost btn-sm" onclick="DP.openModal('m-exp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add expense</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Category</th><th>Item</th><th>Amount</th><th>Date</th><th>Paid To</th><th>Note</th></tr></thead>
+        <tbody>
+          <% if (expenses && expenses.length) { expenses.forEach(function(e) { %>
+          <tr>
+            <td><span class="pill <%= catPills[e.category] || 'p-flat' %>"><span class="dot"></span><%= e.category %></span></td>
+            <td><%= e.item %></td>
+            <td class="num">RWF <%= Math.round(e.amount).toLocaleString('en-RW') %></td>
+            <td><%= fmtDate(e.date) %></td>
+            <td><%= e.paid_to || '-' %></td>
+            <td style="white-space:normal"><%= e.notes || '-' %></td>
+          </tr>
+          <% }); } else { %>
+          <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:32px">No expenses recorded yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<nav class="bottomnav">
+  <a class="bn-item" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home</a>
+  <a class="bn-item" href="/herd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.4-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.6 4 3 5.5l7 7Z"/><path d="M3.5 12h4l1.5-2 2 4 1.5-2h4"/></svg>Herd</a>
+  <a class="bn-item" href="/milk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l2.5 6H5.5L8 2Z"/><path d="M6 8v9.5A4.5 4.5 0 0 0 10.5 22h3A4.5 4.5 0 0 0 18 17.5V8"/><path d="M9.5 13h5"/></svg>Milk</a>
+  <a class="bn-item" href="/inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v-9a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7.5v9a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>Stock</a>
+  <a class="bn-item active" href="/sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Sales</a>
+</nav>
+
+<div class="overlay" id="m-sale">
+  <div class="modal">
+    <span class="handle"></span>
+    <div class="modal-h"><h3>Record Milk Sale</h3><button class="mclose" onclick="DP.closeModal('m-sale')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-b">
+      <div class="frow">
+        <div class="fgroup"><label>Buyer</label><select class="fin" id="sa-buyer"><option>FreshMart Co-op</option><option>City Dairy</option><option>Green Valley</option><option>Local Cafe</option><option>School Canteen</option></select></div>
+        <div class="fgroup"><label>Date</label><input class="fin" type="date" id="sa-date" value="<%= now.toISOString().split('T')[0] %>"></div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Liters Sold</label><input class="fin" type="number" id="sa-liters" placeholder="0" step="0.1"></div>
+        <div class="fgroup"><label>Price per Liter (RWF)</label><input class="fin" type="number" id="sa-rate" placeholder="1250" step="1"></div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Payment Method</label><select class="fin" id="sa-method"><option>Cash</option><option>Mobile Money (MTN MoMo / Airtel Money)</option><option>Bank Transfer</option><option>Credit (30 days)</option></select></div>
+        <div class="fgroup"><label>Status</label><select class="fin" id="sa-status"><option>Paid</option><option>Pending</option><option>Partial</option></select></div>
+      </div>
+      <div class="fgroup"><label>Notes</label><textarea class="fin" id="sa-notes" placeholder="Invoice #, special terms…"></textarea></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-ghost" onclick="DP.closeModal('m-sale')">Cancel</button><button class="btn btn-primary" id="sa-submit">Save Sale</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="m-exp">
+  <div class="modal">
+    <span class="handle"></span>
+    <div class="modal-h"><h3>Add Expense</h3><button class="mclose" onclick="DP.closeModal('m-exp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-b">
+      <div class="frow">
+        <div class="fgroup"><label>Category</label><select class="fin" id="ex-cat"><option>Feed & Fodder</option><option>Vet & Medicines</option><option>Labor</option><option>Utilities</option><option>Maintenance</option><option>Other</option></select></div>
+        <div class="fgroup"><label>Item Description</label><input class="fin" type="text" id="ex-item" placeholder="e.g. Dairy concentrate"></div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Amount (RWF)</label><input class="fin" type="number" id="ex-amount" placeholder="0" step="1"></div>
+        <div class="fgroup"><label>Date</label><input class="fin" type="date" id="ex-date" value="<%= now.toISOString().split('T')[0] %>"></div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Paid To</label><input class="fin" type="text" id="ex-paid" placeholder="Supplier / worker name"></div>
+        <div class="fgroup"><label>Payment Method</label><select class="fin" id="ex-method"><option>Cash</option><option>Mobile Money</option><option>Bank Transfer</option></select></div>
+      </div>
+      <div class="fgroup"><label>Note</label><textarea class="fin" id="ex-notes" placeholder="Additional details…"></textarea></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-ghost" onclick="DP.closeModal('m-exp')">Cancel</button><button class="btn btn-primary" id="ex-submit">Save Expense</button></div>
+  </div>
+</div>
+
+<div id="toast-box"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/assets/app.js"></script>
+<script>
+window.addEventListener('load', function() {
+<% var trendLabels = salesStats && salesStats.profitTrend ? salesStats.profitTrend.map(function(t) { var dt = new Date(t.date); return (dt.getMonth()+1)+'/'+dt.getDate(); }) : ['No data']; %>
+<% var trendRevenue = salesStats && salesStats.profitTrend ? salesStats.profitTrend.map(function(t) { return t.revenue; }) : [0]; %>
+<% var expByCat = expStats && expStats.byCategory ? expStats.byCategory : []; %>
+<% var expLabels = expByCat.length ? expByCat.map(function(e){return e.category}) : ['No expenses']; %>
+<% var expData = expByCat.length ? expByCat.map(function(e){return e.total}) : [1]; %>
+
+try {
+new Chart(document.getElementById('cProfit'),{type:'line',data:{labels:<%- JSON.stringify(trendLabels) %>,datasets:[{label:'Revenue',data:<%- JSON.stringify(trendRevenue) %>,borderColor:'#0F7B54',backgroundColor:'rgba(15,123,84,.10)',fill:true,tension:.42,borderWidth:2.5,pointRadius:0,pointHoverRadius:5,pointHoverBackgroundColor:'#0F7B54',pointHoverBorderColor:'#fff',pointHoverBorderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:DP.legend,tooltip:{...DP.tip,callbacks:{label:function(c){return ' RWF '+Math.round(c.parsed.y).toLocaleString('en-RW')}}}},scales:DP.ax}});
+} catch(e) { console.error('cProfit error:', e); }
+
+try {
+new Chart(document.getElementById('cExp'),{type:'doughnut',data:{labels:<%- JSON.stringify(expLabels) %>,datasets:[{data:<%- JSON.stringify(expData) %>,backgroundColor:['#7A5AF8','#2E7DD1','#C99A3C','#D9A23B','#CE3B3B','#0F7B54'],borderWidth:4,borderColor:'#fff',hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'73%',plugins:{legend:{display:false},tooltip:{...DP.tip,callbacks:{label:function(c){return ' RWF '+Math.round(c.parsed).toLocaleString('en-RW')}}}}}});
+} catch(e) { console.error('cExp error:', e); }
+});
+
+document.getElementById('sa-submit').addEventListener('click',function(){
+  var payload={
+    buyer:document.getElementById('sa-buyer').value,
+    date:document.getElementById('sa-date').value,
+    liters:parseFloat(document.getElementById('sa-liters').value)||0,
+    rate_per_liter:parseFloat(document.getElementById('sa-rate').value)||0,
+    payment_method:document.getElementById('sa-method').value,
+    status:document.getElementById('sa-status').value,
+    notes:document.getElementById('sa-notes').value||null
+  };
+  fetch('/api/sales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .then(function(r){return r.json()}).then(function(){
+      DP.closeModal('m-sale');DP.toast('Sale recorded');setTimeout(function(){location.reload()},800);
+    }).catch(function(){DP.toast('Error recording sale')});
+});
+
+document.getElementById('ex-submit').addEventListener('click',function(){
+  var payload={
+    category:document.getElementById('ex-cat').value,
+    item:document.getElementById('ex-item').value,
+    amount:parseFloat(document.getElementById('ex-amount').value)||0,
+    date:document.getElementById('ex-date').value,
+    paid_to:document.getElementById('ex-paid').value||null,
+    payment_method:document.getElementById('ex-method').value,
+    notes:document.getElementById('ex-notes').value||null
+  };
+  fetch('/api/expenses',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .then(function(r){return r.json()}).then(function(){
+      DP.closeModal('m-exp');DP.toast('Expense added');setTimeout(function(){location.reload()},800);
+    }).catch(function(){DP.toast('Error adding expense')});
+});
+</script>
+</body>
+</html>

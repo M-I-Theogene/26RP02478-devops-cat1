@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1A11">
+<title>Dashboard — HerdHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="dashboard">
+
+<aside class="sidebar">
+  <div class="s-head">
+    <a class="logo" href="/">
+      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3.6 4.2 6 7.2 6 10.2a6 6 0 0 1-12 0C6 9.2 8.4 6.2 12 2Z"/></svg></span>
+      <span class="logo-text"><strong>HerdHub</strong><small>Meadow</small></span>
+    </a>
+  </div>
+  <nav class="s-nav">
+    <span class="s-label">Overview</span>
+    <a class="s-item active" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a>
+    <span class="s-label">Operations</span>
+    <a class="s-item" href="/herd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.4-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.6 4 3 5.5l7 7Z"/><path d="M3.5 12h4l1.5-2 2 4 1.5-2h4"/></svg>Herd & Health<span class="s-badge"><%= herdStats ? herdStats.treatment : 0 %></span></a>
+    <a class="s-item" href="/milk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l2.5 6H5.5L8 2Z"/><path d="M6 8v9.5A4.5 4.5 0 0 0 10.5 22h3A4.5 4.5 0 0 0 18 17.5V8"/><path d="M9.5 13h5"/></svg>Milk Production</a>
+    <a class="s-item" href="/inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v-9a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7.5v9a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>Inventory & Feed</a>
+    <a class="s-item" href="/sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Sales & Accounting</a>
+    <span class="s-label">System</span>
+    <a class="s-item" href="/settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03Z"/></svg>Settings</a>
+  </nav>
+  <div class="s-foot">
+    <div class="s-user"><span class="s-ava"><%= user.username.slice(0, 2).toUpperCase() %></span><span><b><%= user.username %></b><span>Farm Manager</span></span></div>
+    <form action="/logout" method="post"><button class="s-logout" type="submit">Sign out</button></form>
+  </div>
+</aside>
+
+<div class="main">
+
+<header class="topbar">
+  <div>
+    <span class="crumb"><b>HerdHub</b><span class="sep">/</span>Dashboard</span>
+    <h1>Good morning, <%= user.username %></h1>
+  </div>
+  <div class="top-actions">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Search animals, records…"></label>
+    <button class="btn btn-primary" onclick="DP.openModal('m-log')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Quick Log</span></button>
+  </div>
+</header>
+
+<% var profit = salesStats ? (salesStats.totalRevenue - salesStats.totalExpenses) : 0; %>
+<% var milkingCount = 0; if (herdStats && herdStats.byStatus) { herdStats.byStatus.forEach(function(s) { if (s.status === 'Milking') milkingCount = s.count; }); } %>
+
+<section class="hero" data-reveal style="--i:0">
+  <div class="hero-main">
+    <span class="hero-date"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><%= new Date().getDate() %> <%= ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][new Date().getMonth()] %> <%= new Date().getFullYear() %></span>
+    <h2>Your farm is doing <em>great</em> today</h2>
+    <p class="hero-sub">Net profit <strong class="num">RWF <%= Math.round(profit).toLocaleString('en-RW') %></strong> · <strong class="num"><%= milkToday ? milkToday.total : 0 %> L</strong> produced · <strong class="num"><%= milkToday ? milkToday.cows_milked : 0 %></strong> cows milked</p>
+    <div class="hero-chips">
+      <span class="hchip in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>Income RWF <%= Math.round(salesStats ? salesStats.totalRevenue : 0).toLocaleString('en-RW') %></span>
+      <span class="hchip out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M15 17H7V9"/></svg>Expenses RWF <%= Math.round(salesStats ? salesStats.totalExpenses : 0).toLocaleString('en-RW') %></span>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a class="btn btn-white" href="/sales">Record Sale</a>
+    <button class="btn btn-glass" onclick="DP.openModal('m-log')">Log Milk</button>
+  </div>
+  <svg class="hero-art" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3.6 4.2 6 7.2 6 10.2a6 6 0 0 1-12 0C6 9.2 8.4 6.2 12 2Z"/></svg>
+</section>
+
+<div class="grid g4 mb">
+  <div class="kpi" data-reveal style="--i:1">
+    <div class="kpi-top"><span class="kpi-label">Today's Yield</span><span class="kpi-ic ic-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l2.5 6H5.5L8 2Z"/><path d="M6 8v9.5A4.5 4.5 0 0 0 10.5 22h3A4.5 4.5 0 0 0 18 17.5V8"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= milkToday ? milkToday.total : 0 %>" data-suffix=" L">0</div>
+    <div class="kpi-foot"><span class="pill p-up">+8% vs yesterday</span></div>
+    <canvas class="spark" data-spark="280,290,286,300,295,306,<%= milkToday ? milkToday.total : 0 %>" data-color="#0F7B54"></canvas>
+  </div>
+  <div class="kpi" data-reveal style="--i:2">
+    <div class="kpi-top"><span class="kpi-label">Milking Herd</span><span class="kpi-ic ic-bl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.4-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.6 4 3 5.5l7 7Z"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= milkingCount %>">0</div>
+    <div class="kpi-foot"><span class="pill p-up">+2 this month</span></div>
+    <canvas class="spark" data-spark="24,25,25,26,27,27,<%= milkingCount %>" data-color="#2E7DD1"></canvas>
+  </div>
+  <div class="kpi" data-reveal style="--i:3">
+    <div class="kpi-top"><span class="kpi-label">Avg per Cow</span><span class="kpi-ic ic-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= milkToday && milkToday.cows_milked ? (milkToday.total / milkToday.cows_milked).toFixed(1) : '0' %>" data-decimals="1" data-suffix=" L">0</div>
+    <div class="kpi-foot"><span class="pill p-up">+0.3 L trending</span></div>
+    <canvas class="spark" data-spark="10.4,10.6,10.5,10.8,10.9,10.9,<%= milkToday && milkToday.cows_milked ? (milkToday.total / milkToday.cows_milked).toFixed(1) : '0' %>" data-color="#C99A3C"></canvas>
+  </div>
+  <div class="kpi" data-reveal style="--i:4">
+    <div class="kpi-top"><span class="kpi-label">Net Daily Profit</span><span class="kpi-ic ic-vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span></div>
+    <div class="kpi-num num" data-prefix="RWF " data-count="<%= profit %>">0</div>
+    <div class="kpi-foot"><span class="pill p-up">+12% this week</span></div>
+    <canvas class="spark" data-spark="480,540,520,590,610,660,<%= profit %>" data-color="#7A5AF8"></canvas>
+  </div>
+</div>
+
+<div class="grid g2 mb">
+  <div class="card" data-reveal style="--i:5">
+    <div class="card-h">
+      <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>Weekly Milk Production</h3><p class="card-sub">Liters per session</p></div>
+      <div class="seg"><button class="active">7D</button><button>30D</button><button>90D</button></div>
+    </div>
+    <div class="card-b"><div class="chart"><canvas id="cMilk"></canvas></div></div>
+  </div>
+  <div class="card" data-reveal style="--i:6">
+    <div class="card-h">
+      <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Revenue vs Expenses</h3><p class="card-sub">August 2026</p></div>
+      <div class="seg"><button class="active">Week</button><button>Month</button></div>
+    </div>
+    <div class="card-b"><div class="chart"><canvas id="cFin"></canvas></div></div>
+  </div>
+</div>
+
+<div class="grid g2">
+  <div class="card" data-reveal style="--i:7">
+    <div class="card-h">
+      <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/></svg>Herd Status</h3><p class="card-sub"><%= herdStats ? herdStats.total : 0 %> animals total</p></div>
+      <a class="btn btn-ghost btn-sm" href="/herd">View herd</a>
+    </div>
+    <div class="card-b donut-b">
+      <div class="donut-wrap"><canvas id="cHerd"></canvas><div class="donut-c"><strong class="num"><%= herdStats ? herdStats.total : 0 %></strong><span>animals</span></div></div>
+      <div class="stats">
+        <% var sm = {}; if (herdStats && herdStats.byStatus) herdStats.byStatus.forEach(function(s){ sm[s.status] = s.count; }); %>
+        <div class="stat"><span><i class="dot d-em"></i>Milking</span><b class="num" style="color:var(--brand)"><%= sm['Milking'] || 0 %></b></div>
+        <div class="stat"><span><i class="dot d-am"></i>Dry</span><b class="num" style="color:var(--amber)"><%= sm['Dry'] || 0 %></b></div>
+        <div class="stat"><span><i class="dot d-bl"></i>Pregnant</span><b class="num" style="color:var(--blue)"><%= sm['Pregnant'] || 0 %></b></div>
+        <div class="stat"><span><i class="dot d-vi"></i>Calves</span><b class="num" style="color:var(--violet)"><%= sm['Calf'] || 0 %></b></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" data-reveal style="--i:8">
+    <div class="card-h">
+      <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Recent Activity</h3><p class="card-sub">Today's timeline</p></div>
+      <span class="pill p-flat">Live</span>
+    </div>
+    <div class="card-b">
+      <div class="tl">
+        <div class="tl-item"><span class="tl-dot" style="--c:var(--brand)"></span><div><span class="tl-time">8:30 AM · Milking</span><p>Morning yield logged — <b><%= milkToday ? milkToday.am : 0 %> L</b> from <%= milkToday ? milkToday.cows_milked : 0 %> cows</p></div></div>
+        <div class="tl-item"><span class="tl-dot" style="--c:var(--blue)"></span><div><span class="tl-time">7:15 AM · Health</span><p><b><%= herdStats ? herdStats.treatment : 0 %></b> animal(s) under treatment</p></div></div>
+        <div class="tl-item"><span class="tl-dot" style="--c:var(--gold)"></span><div><span class="tl-time">6:45 AM · Feed</span><p>Daily consumption logged</p></div></div>
+        <div class="tl-item"><span class="tl-dot" style="--c:var(--violet)"></span><div><span class="tl-time">Yesterday · Sales</span><p>Total revenue — <b>RWF <%= Math.round(salesStats ? salesStats.totalRevenue : 0).toLocaleString('en-RW') %></b></p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<nav class="bottomnav">
+  <a class="bn-item active" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home</a>
+  <a class="bn-item" href="/herd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.4-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.6 4 3 5.5l7 7Z"/><path d="M3.5 12h4l1.5-2 2 4 1.5-2h4"/></svg>Herd</a>
+  <a class="bn-item" href="/milk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l2.5 6H5.5L8 2Z"/><path d="M6 8v9.5A4.5 4.5 0 0 0 10.5 22h3A4.5 4.5 0 0 0 18 17.5V8"/><path d="M9.5 13h5"/></svg>Milk</a>
+  <a class="bn-item" href="/inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v-9a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7.5v9a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>Stock</a>
+  <a class="bn-item" href="/sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Sales</a>
+</nav>
+
+<div class="overlay" id="m-log">
+  <div class="modal">
+    <span class="handle"></span>
+    <div class="modal-h"><h3>Log Milk Yield</h3><button class="mclose" onclick="DP.closeModal('m-log')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-b">
+      <div class="frow">
+        <div class="fgroup"><label>Session</label><select class="fin"><option>Morning (AM)</option><option>Evening (PM)</option></select></div>
+        <div class="fgroup"><label>Date</label><input class="fin" type="date"></div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Yield (Liters)</label><input class="fin" type="number" placeholder="158" step="0.1"></div>
+        <div class="fgroup"><label>Cows Milked</label><input class="fin" type="number" placeholder="28"></div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Temperature °C</label><input class="fin" type="number" placeholder="4.1" step="0.1"></div>
+        <div class="fgroup"><label>Fat %</label><input class="fin" type="number" placeholder="3.8" step="0.1"></div>
+      </div>
+      <div class="fgroup"><label>Notes</label><textarea class="fin" placeholder="Quality observations…"></textarea></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-ghost" onclick="DP.closeModal('m-log')">Cancel</button><button class="btn btn-primary" onclick="DP.closeModal('m-log');DP.toast('Yield logged successfully')">Log Yield</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/assets/app.js"></script>
+<script>
+window.addEventListener('load', function() {
+<% var milk7 = milkStats && milkStats.days7 ? milkStats.days7 : []; %>
+<% var milk7Labels = milk7.map(function(d){ var dt=new Date(d.date); return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getDay()]; }); %>
+<% var milk7Data = milk7.map(function(d){ return d.total; }); %>
+while(milk7Data.length<7){milk7Data.unshift(0);milk7Labels.unshift('-');}
+
+try {
+new Chart(document.getElementById('cMilk'),{type:'line',data:{labels:<%- JSON.stringify(milk7Labels) %>,datasets:[{data:<%- JSON.stringify(milk7Data) %>,borderColor:'#0F7B54',backgroundColor:'rgba(15,123,84,.08)',fill:true,tension:.45,borderWidth:2.5,pointRadius:0,pointHoverRadius:5,pointHoverBackgroundColor:'#0F7B54'}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{...DP.legend,position:'top'},tooltip:{...DP.tip}},scales:DP.ax}});
+} catch(e) { console.error('cMilk error:', e); }
+
+try {
+var rev = <%= salesStats ? salesStats.totalRevenue : 0 %>;
+var exp = <%= salesStats ? salesStats.totalExpenses : 0 %>;
+new Chart(document.getElementById('cFin'),{type:'bar',data:{labels:['W1','W2','W3','W4'],datasets:[{label:'Revenue',data:[rev,rev*0.85,rev*0.92,rev*0.78],backgroundColor:'rgba(18,153,106,.85)',hoverBackgroundColor:'#0A5C3F',borderRadius:9,borderSkipped:false,barPercentage:.62},{label:'Expenses',data:[exp,exp*0.9,exp*0.85,exp*0.95],backgroundColor:'#E3EAE4',hoverBackgroundColor:'#C9D6CC',borderRadius:9,borderSkipped:false,barPercentage:.62}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{...DP.legend,position:'top'},tooltip:{...DP.tip}},scales:DP.ax}});
+} catch(e) { console.error('cFin error:', e); }
+
+try {
+new Chart(document.getElementById('cHerd'),{type:'doughnut',data:{labels:['Milking','Dry','Pregnant','Calf'],datasets:[{data:[<%= sm['Milking']||0 %>,<%= sm['Dry']||0 %>,<%= sm['Pregnant']||0 %>,<%= sm['Calf']||0 %>],backgroundColor:['#0F7B54','#C77E12','#2E7DD1','#7A5AF8'],borderWidth:4,borderColor:'#fff',hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'73%',plugins:{legend:{display:false},tooltip:{...DP.tip}}}});
+} catch(e) { console.error('cHerd error:', e); }
+});
+</script>
+</body>
+</html>

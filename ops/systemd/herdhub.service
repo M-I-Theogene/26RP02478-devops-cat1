@@ -1,0 +1,32 @@
+[Unit]
+Description=HerdHub dairy cooperative management web application
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=herdhub-svc
+Group=herdhub
+WorkingDirectory=/opt/herdhub
+EnvironmentFile=/etc/herdhub/herdhub.env
+ExecStart=/usr/bin/node /opt/herdhub/server/index.js
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/herdhub
+
+[Install]
+WantedBy=multi-user.target

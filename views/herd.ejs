@@ -1,0 +1,217 @@
+<% function fmtDate(d){if(!d)return'-';var dt=new Date(d);return dt.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()];} %>
+<% function age(born){if(!born)return'-';var b=new Date(born),now=new Date();var m=(now.getFullYear()-b.getFullYear())*12+(now.getMonth()-b.getMonth());return m>=12?Math.floor(m/12)+' yrs':m+' mo';} %>
+<% var sp={Milking:'p-em',Dry:'p-am',Pregnant:'p-bl',Calf:'p-vi',Treatment:'p-re'}; %>
+<% var hp={Vaccination:'p-bl',Treatment:'p-re','Routine Check':'p-em','Pregnancy Check':'p-go',Illness:'p-am',Deworming:'p-vi'}; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1A11">
+<title>Herd & Health — HerdHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="herd">
+
+<aside class="sidebar">
+  <div class="s-head">
+    <a class="logo" href="/">
+      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3.6 4.2 6 7.2 6 10.2a6 6 0 0 1-12 0C6 9.2 8.4 6.2 12 2Z"/></svg></span>
+      <span class="logo-text"><strong>HerdHub</strong><small>Meadow</small></span>
+    </a>
+  </div>
+  <nav class="s-nav">
+    <span class="s-label">Overview</span>
+    <a class="s-item" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a>
+    <span class="s-label">Operations</span>
+    <a class="s-item active" href="/herd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.4-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.6 4 3 5.5l7 7Z"/><path d="M3.5 12h4l1.5-2 2 4 1.5-2h4"/></svg>Herd & Health<span class="s-badge"><%= stats.treatment %></span></a>
+    <a class="s-item" href="/milk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l2.5 6H5.5L8 2Z"/><path d="M6 8v9.5A4.5 4.5 0 0 0 10.5 22h3A4.5 4.5 0 0 0 18 17.5V8"/><path d="M9.5 13h5"/></svg>Milk Production</a>
+    <a class="s-item" href="/inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v-9a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7.5v9a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>Inventory & Feed</a>
+    <a class="s-item" href="/sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Sales & Accounting</a>
+    <span class="s-label">System</span>
+    <a class="s-item" href="/settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03Z"/></svg>Settings</a>
+  </nav>
+  <div class="s-foot">
+    <div class="s-user"><span class="s-ava"><%= user.username.slice(0, 2).toUpperCase() %></span><span><b><%= user.username %></b><span>Farm Manager</span></span></div>
+    <form action="/logout" method="post"><button class="s-logout" type="submit">Sign out</button></form>
+  </div>
+</aside>
+
+<div class="main">
+
+<header class="topbar">
+  <div>
+    <span class="crumb"><b>HerdHub</b><span class="sep">/</span>Herd & Health</span>
+    <h1>Herd & Health</h1>
+  </div>
+  <div class="top-actions">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Search by tag, breed…"></label>
+    <button class="btn btn-primary" onclick="DP.openModal('m-animal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add Animal</span></button>
+  </div>
+</header>
+
+<div class="page-head">
+  <div><h2>Animal Registry</h2><p>Manage cattle profiles, vaccinations and medical history.</p></div>
+  <div class="head-actions">
+    <button class="btn btn-ghost" onclick="DP.openModal('m-health')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg>Health Log</button>
+    <button class="btn btn-primary" onclick="DP.openModal('m-animal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add Animal</button>
+  </div>
+</div>
+
+<div class="grid g4 mb">
+  <div class="kpi" data-reveal style="--i:0">
+    <div class="kpi-top"><span class="kpi-label">Total Animals</span><span class="kpi-ic ic-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.4-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.6 4 3 5.5l7 7Z"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= stats.total %>">0</div>
+    <div class="kpi-foot"><span class="pill p-flat">Across <%= stats.byStatus.length %> groups</span></div>
+  </div>
+  <div class="kpi" data-reveal style="--i:1">
+    <div class="kpi-top"><span class="kpi-label">Healthy</span><span class="kpi-ic ic-bl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.4-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.6 4 3 5.5l7 7Z"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= stats.healthy %>">0</div>
+    <div class="kpi-foot"><span class="pill p-up"><%= Math.round(stats.healthy / stats.total * 100) %>% herd health</span></div>
+  </div>
+  <div class="kpi" data-reveal style="--i:2">
+    <div class="kpi-top"><span class="kpi-label">Under Treatment</span><span class="kpi-ic ic-re"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18.6-4-3.8a3 3 0 0 0-1-.6l-3.4-1 1-3.4a3 3 0 0 0-.6-3l-3.8-4a2 2 0 0 0-3.4.6L4 8.7A8 8 0 0 0 8.7 20l7.3-2.5a2 2 0 0 0 1.3-1.3l.6-1.9 2.4 2.5a1 1 0 0 0 1.4 0l.3-.3a1 1 0 0 0 0-1.4Z"/><circle cx="7.5" cy="12.5" r=".5" fill="currentColor"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= stats.treatment %>">0</div>
+    <div class="kpi-foot"><span class="pill p-down">Needs attention</span></div>
+  </div>
+  <div class="kpi" data-reveal style="--i:3">
+    <div class="kpi-top"><span class="kpi-label">Vaccines Due</span><span class="kpi-ic ic-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4M17 7l3-3M9 15l-6 6M14.5 5.5 18 9l-8.5 8.5a3 3 0 0 1-4.2 0l-.8-.8a3 3 0 0 1 0-4.2Z"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= stats.vaccinationsDue %>">0</div>
+    <div class="kpi-foot"><span class="pill p-am">Next 30 days</span></div>
+  </div>
+</div>
+
+<div class="card mb" data-reveal style="--i:4">
+  <div class="card-h">
+    <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Registry</h3><p class="card-sub"><%= animals.length %> of <%= stats.total %> animals shown</p></div>
+    <div class="chiprow"><button class="chip active">All</button><button class="chip">Milking</button><button class="chip">Dry</button><button class="chip">Pregnant</button><button class="chip">Calf</button></div>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Tag</th><th>Breed</th><th>Born</th><th>Age</th><th>Status</th><th>Last Check</th><th></th></tr></thead>
+      <tbody>
+        <% animals.forEach(function(a) { %>
+        <tr>
+          <td><span class="tagchip"><%= a.tag %></span></td>
+          <td><%= a.breed %></td>
+          <td><%= fmtDate(a.born_date) %></td>
+          <td><%= age(a.born_date) %></td>
+          <td><span class="pill <%= sp[a.status]||'p-flat' %>"><span class="dot"></span><%= a.status %></span></td>
+          <td>-</td>
+          <td><div class="row-actions">
+            <button class="btn btn-ghost btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <button class="btn btn-ghost btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
+          </div></td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-f"><span style="margin-right:auto;font-size:12px;color:var(--muted);align-self:center">Showing 1–<%= animals.length %> of <%= stats.total %></span><button class="btn btn-ghost btn-sm">Previous</button><button class="btn btn-ghost btn-sm">Next</button></div>
+</div>
+
+<div class="card" data-reveal style="--i:5">
+  <div class="card-h">
+    <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4M17 7l3-3M9 15l-6 6M14.5 5.5 18 9l-8.5 8.5a3 3 0 0 1-4.2 0l-.8-.8a3 3 0 0 1 0-4.2Z"/></svg>Recent Health & Vet Logs</h3><p class="card-sub">Latest events across the herd</p></div>
+    <button class="btn btn-ghost btn-sm" onclick="DP.openModal('m-health')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New entry</button>
+  </div>
+  <div class="card-b">
+    <div class="tl">
+      <% healthRecords.forEach(function(h) { %>
+      <div class="tl-item"><span class="tl-dot" style="--c:var(--<%= h.record_type==='Treatment'?'red':h.record_type==='Vaccination'?'blue':'brand' %>)"></span><div><span class="tl-time"><%= fmtDate(h.date) %> · <%= h.animal_tag||'Unknown' %></span><p><span class="pill <%= hp[h.record_type]||'p-flat' %>" style="margin-right:6px"><span class="dot"></span><%= h.record_type %></span><%= h.description||'No description' %></p></div></div>
+      <% }); %>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<nav class="bottomnav">
+  <a class="bn-item" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home</a>
+  <a class="bn-item active" href="/herd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.4-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.6 4 3 5.5l7 7Z"/><path d="M3.5 12h4l1.5-2 2 4 1.5-2h4"/></svg>Herd</a>
+  <a class="bn-item" href="/milk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l2.5 6H5.5L8 2Z"/><path d="M6 8v9.5A4.5 4.5 0 0 0 10.5 22h3A4.5 4.5 0 0 0 18 17.5V8"/><path d="M9.5 13h5"/></svg>Milk</a>
+  <a class="bn-item" href="/inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v-9a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7.5v9a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>Stock</a>
+  <a class="bn-item" href="/sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Sales</a>
+</nav>
+
+<div class="overlay" id="m-animal">
+  <div class="modal">
+    <span class="handle"></span>
+    <div class="modal-h"><h3>Add New Animal</h3><button class="mclose" onclick="DP.closeModal('m-animal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-b">
+      <div class="frow">
+        <div class="fgroup"><label>Tag Number</label><input class="fin" type="text" id="ha-tag" placeholder="DP-048"></div>
+        <div class="fgroup"><label>Breed</label><select class="fin" id="ha-breed"><option>Holstein Friesian</option><option>Jersey</option><option>Guernsey</option><option>Ayrshire</option><option>Brown Swiss</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Birth Date</label><input class="fin" type="date" id="ha-born"></div>
+        <div class="fgroup"><label>Status</label><select class="fin" id="ha-status"><option>Milking</option><option>Dry</option><option>Pregnant</option><option>Calf</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Sire (Father)</label><input class="fin" type="text" id="ha-sire" placeholder="Optional"></div>
+        <div class="fgroup"><label>Dam (Mother)</label><input class="fin" type="text" id="ha-dam" placeholder="Optional"></div>
+      </div>
+      <div class="fgroup"><label>Notes</label><textarea class="fin" id="ha-notes" placeholder="Additional notes…"></textarea></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-ghost" onclick="DP.closeModal('m-animal')">Cancel</button><button class="btn btn-primary" id="ha-submit">Add Animal</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="m-health">
+  <div class="modal">
+    <span class="handle"></span>
+    <div class="modal-h"><h3>Log Health Record</h3><button class="mclose" onclick="DP.closeModal('m-health')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-b">
+      <div class="frow">
+        <div class="fgroup"><label>Animal</label><select class="fin" id="hr-animal"><% animals.forEach(function(a) { %><option value="<%= a.id %>"><%= a.tag %></option><% }); %></select></div>
+        <div class="fgroup"><label>Record Type</label><select class="fin" id="hr-type"><option>Vaccination</option><option>Treatment</option><option>Routine Check</option><option>Illness Alert</option><option>Deworming</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Date</label><input class="fin" type="date" id="hr-date" value="<%= new Date().toISOString().split('T')[0] %>"></div>
+        <div class="fgroup"><label>Vet Name</label><input class="fin" type="text" id="hr-vet" placeholder="Optional"></div>
+      </div>
+      <div class="fgroup"><label>Description</label><textarea class="fin" id="hr-desc" placeholder="Event details, treatment given…"></textarea></div>
+      <div class="fgroup"><label>Next Follow-up</label><input class="fin" type="date" id="hr-followup"></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-ghost" onclick="DP.closeModal('m-health')">Cancel</button><button class="btn btn-primary" id="hr-submit">Save Record</button></div>
+  </div>
+</div>
+
+<script src="/assets/app.js"></script>
+<script>
+document.getElementById('ha-submit').addEventListener('click', function() {
+  var payload = {
+    tag: document.getElementById('ha-tag').value,
+    breed: document.getElementById('ha-breed').value,
+    born_date: document.getElementById('ha-born').value || null,
+    status: document.getElementById('ha-status').value,
+    sire: document.getElementById('ha-sire').value || null,
+    dam: document.getElementById('ha-dam').value || null,
+    notes: document.getElementById('ha-notes').value || null
+  };
+  fetch('/api/herd', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)})
+    .then(function(r){return r.json()}).then(function(){
+      DP.closeModal('m-animal'); DP.toast('Animal added to registry'); setTimeout(function(){location.reload()}, 800);
+    }).catch(function(){DP.toast('Error adding animal')});
+});
+
+document.getElementById('hr-submit').addEventListener('click', function() {
+  var payload = {
+    animal_id: parseInt(document.getElementById('hr-animal').value) || null,
+    record_type: document.getElementById('hr-type').value,
+    date: document.getElementById('hr-date').value,
+    vet_name: document.getElementById('hr-vet').value || null,
+    description: document.getElementById('hr-desc').value || null,
+    next_followup: document.getElementById('hr-followup').value || null
+  };
+  fetch('/api/herd/health', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)})
+    .then(function(r){return r.json()}).then(function(){
+      DP.closeModal('m-health'); DP.toast('Health record saved'); setTimeout(function(){location.reload()}, 800);
+    }).catch(function(){DP.toast('Error saving record')});
+});
+</script>
+</body>
+</html>

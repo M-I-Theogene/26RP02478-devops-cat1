@@ -1,0 +1,122 @@
+Linux administration evidence
+
+FINAL EXAM ENVIRONMENT
+Environment: Ubuntu WSL2
+Hostname: THG
+Operator: thg
+
+USER AND GROUP ADMINISTRATION (WSL)
+Command run by the student:
+  sudo bash /home/thg/DEVOPS-CAT/ops/linux/provision-users.sh "$USER"
+
+Student-provided terminal output:
+  Operator account:
+  uid=1000(thg) gid=1000(thg) groups=1000(thg),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),986(docker),1001(herdhub-ops)
+  Operator group:
+  herdhub-ops:x:1001:thg
+  Service account:
+  uid=999(herdhub-svc) gid=985(herdhub) groups=985(herdhub)
+  Service data directory:
+  drwxr-x--- herdhub-svc:herdhub /var/lib/herdhub
+
+Independent WSL verification:
+  User: thg
+  Hostname: THG
+  Operator group: herdhub-ops:x:1001:thg
+  Service account: herdhub-svc:x:999:985::/var/lib/herdhub:/usr/sbin/nologin
+  Data directory: drwxr-x--- 750 herdhub-svc:herdhub /var/lib/herdhub
+
+The service account's /usr/sbin/nologin shell prevents interactive login.
+Mode 750 grants full access to the owner, read/enter access to the group, and
+no access to other users.
+
+FILE PERMISSIONS AND OWNERSHIP (WSL)
+Command run by the student:
+  sudo bash /home/thg/DEVOPS-CAT/ops/linux/configure-wsl-permissions.sh
+
+Student-provided terminal output:
+  HerdHub configuration and log permissions:
+  -rw-r----- 640 herdhub-svc:herdhub /var/lib/herdhub/app.env.example
+  -rw-r----- 640 herdhub-svc:herdhub /var/lib/herdhub/app.log
+  Service account can read the example config and write the log.
+  Operator cannot read the service-owned example config.
+
+The script uses safe example content, not application or database credentials.
+It refuses to overwrite the files if they already exist.
+
+CONTAINER PRACTICE ONLY — NOT FINAL EXAM EVIDENCE
+The following earlier permission exercise was performed in a disposable
+container before switching the exam evidence environment to Ubuntu WSL. Keep
+it for learning reference only; do not use its hostname, UIDs, or outputs as
+evidence of work on the student's WSL system.
+
+USER AND GROUP ADMINISTRATION
+Command run as root inside the lab:
+  bash /workspace/ops/linux/provision-users.sh thg
+
+Output:
+  Operator account:
+  uid=1001(thg) gid=1002(thg) groups=1002(thg),1001(herdhub-ops)
+  Operator group:
+  herdhub-ops:x:1001:thg
+  Service account:
+  uid=999(herdhub-svc) gid=999(herdhub) groups=999(herdhub)
+  Service data directory:
+  drwxr-x--- herdhub-svc:herdhub /var/lib/herdhub
+
+The script was run a second time and completed without creating duplicate accounts.
+Running it as the non-root operator was rejected with:
+  Run this script as root inside the disposable Linux lab.
+  Verified: non-root execution is rejected.
+
+FILE PERMISSIONS AND OWNERSHIP
+As operator thg on herdhub-lab:
+  umask
+  printf 'APP_ENV=lab\n' > config/app.env
+  ls -l config/app.env
+  chmod 600 config/app.env
+  stat -c '%A %a %U:%G %n' config/app.env
+
+Output:
+  Default umask: 0022
+  -rw-r--r-- 1 thg thg 12 ... config/app.env
+  -rw------- 600 thg:thg config/app.env
+
+An empty script initially lacked its execute bit:
+  -rw-r--r-- 1 thg thg 0 ... scripts/healthcheck.sh
+  bash: ./scripts/healthcheck.sh: Permission denied
+  Expected pre-chmod status: 126
+
+After chmod u+x, the empty script executed successfully:
+  Post-chmod status: 0
+
+Two service data files were created with root ownership, then assigned to the
+least-privilege service account and group:
+  Before:
+  -rw-r--r-- 644 root:root /var/lib/herdhub/app.env
+  -rw-r--r-- 644 root:root /var/lib/herdhub/app.log
+  After:
+  -rw------- 600 herdhub-svc:herdhub /var/lib/herdhub/app.env
+  -rw-r----- 640 herdhub-svc:herdhub /var/lib/herdhub/app.log
+
+Verification:
+  Service account can read config and write logs.
+  Verified: operator cannot read service-only config.
+
+EXAM-ALIGNED HERDHUB SERVICE HEALTH CHECK
+The generic directory/memory check tried during the handout walkthrough was
+replaced with an application-specific monitor for the exam scenario.
+
+The app's unauthenticated /healthz endpoint checks PostgreSQL connectivity.
+As thg on herdhub-lab, against HerdHub running on the test database:
+  HERDHUB_HEALTH_URL=http://172.17.0.1:3001/healthz \
+    /workspace/ops/linux/healthcheck.sh
+
+Output:
+  HerdHub is healthy at http://172.17.0.1:3001/healthz
+  Response: {"status":"ok","database":"connected"}
+
+Failure-path check against an unused local port:
+  /workspace/ops/linux/healthcheck.sh http://172.17.0.1:1/healthz
+  Error: HerdHub health check failed at http://172.17.0.1:1/healthz
+  unavailable-service exit=1

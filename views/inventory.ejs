@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1A11">
+<title>Inventory & Feed — HerdHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="inventory">
+
+<aside class="sidebar">
+  <div class="s-head">
+    <a class="logo" href="/">
+      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3.6 4.2 6 7.2 6 10.2a6 6 0 0 1-12 0C6 9.2 8.4 6.2 12 2Z"/></svg></span>
+      <span class="logo-text"><strong>HerdHub</strong><small>Meadow</small></span>
+    </a>
+  </div>
+  <nav class="s-nav">
+    <span class="s-label">Overview</span>
+    <a class="s-item" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a>
+    <span class="s-label">Operations</span>
+    <a class="s-item" href="/herd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.4-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.6 4 3 5.5l7 7Z"/><path d="M3.5 12h4l1.5-2 2 4 1.5-2h4"/></svg>Herd & Health<span class="s-badge">2</span></a>
+    <a class="s-item" href="/milk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l2.5 6H5.5L8 2Z"/><path d="M6 8v9.5A4.5 4.5 0 0 0 10.5 22h3A4.5 4.5 0 0 0 18 17.5V8"/><path d="M9.5 13h5"/></svg>Milk Production</a>
+    <a class="s-item active" href="/inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v-9a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7.5v9a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>Inventory & Feed</a>
+    <a class="s-item" href="/sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Sales & Accounting</a>
+    <span class="s-label">System</span>
+    <a class="s-item" href="/settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03Z"/></svg>Settings</a>
+  </nav>
+  <div class="s-foot">
+    <div class="s-user"><span class="s-ava"><%= user.username.slice(0, 2).toUpperCase() %></span><span><b><%= user.username %></b><span>Farm Manager</span></span></div>
+    <form action="/logout" method="post"><button class="s-logout" type="submit">Sign out</button></form>
+  </div>
+</aside>
+
+<div class="main">
+
+<header class="topbar">
+  <div>
+    <span class="crumb"><b>HerdHub</b><span class="sep">/</span>Inventory & Feed</span>
+    <h1>Inventory & Feed</h1>
+  </div>
+  <div class="top-actions">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Search stock items…"></label>
+    <button class="btn btn-primary" onclick="DP.openModal('m-stock')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Add Stock</span></button>
+  </div>
+</header>
+
+<div class="page-head">
+  <div><h2>Stock Levels</h2><p>Feed, supplies and low-stock alerts at a glance.</p></div>
+  <div class="head-actions">
+    <button class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>Export</button>
+    <button class="btn btn-primary" onclick="DP.openModal('m-stock')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add Stock</button>
+  </div>
+</div>
+
+<div class="grid g4 mb">
+  <div class="kpi" data-reveal style="--i:0">
+    <div class="kpi-top"><span class="kpi-label">Fodder Stock</span><span class="kpi-ic ic-am"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V6l-8-4-8 4v6c0 6.4 8 10 8 10Z"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= stats.fodder %>" data-suffix=" kg">0</div>
+    <div class="kpi-foot"><span class="pill p-am">Order within 5 days</span></div>
+  </div>
+  <div class="kpi" data-reveal style="--i:1">
+    <div class="kpi-top"><span class="kpi-label">Concentrate</span><span class="kpi-ic ic-bl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v-9a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7.5v9a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= stats.concentrate %>" data-suffix=" kg">0</div>
+    <div class="kpi-foot"><span class="pill p-flat">Well stocked</span></div>
+  </div>
+  <div class="kpi" data-reveal style="--i:2">
+    <div class="kpi-top"><span class="kpi-label">Medication Units</span><span class="kpi-ic ic-re"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= stats.medication %>">0</div>
+    <div class="kpi-foot"><span class="pill p-down">Low stock alert</span></div>
+  </div>
+  <div class="kpi" data-reveal style="--i:3">
+    <div class="kpi-top"><span class="kpi-label">Feed Coverage</span><span class="kpi-ic ic-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span></div>
+    <div class="kpi-num num" data-count="<%= stats.daysCover %>" data-suffix=" days">0</div>
+    <div class="kpi-foot"><span class="pill p-flat">Total mixed feed</span></div>
+  </div>
+</div>
+
+<div class="grid g2 mb">
+  <div class="card" data-reveal style="--i:4">
+    <div class="card-h">
+      <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/></svg>Stock Overview</h3><p class="card-sub">Current levels vs capacity</p></div>
+    </div>
+    <div class="card-b">
+      <% items.slice(0,4).forEach(function(item) { %>
+      <% var pct = item.max_capacity ? Math.round((item.current_stock/item.max_capacity)*100) : 0; %>
+      <% var barClass = pct > 70 ? 'bf-em' : pct > 40 ? 'bf-am' : 'bf-re'; %>
+      <div class="stock">
+        <div class="stock-meta"><b><%= item.name %></b><span class="stock-sub"><span class="num"><%= item.current_stock %> <%= item.unit %></span> of <%= item.max_capacity %> <%= item.unit %> · reorder at <%= item.reorder_threshold %></span><span class="bar"><i class="<%= barClass %>" style="--w:<%= pct %>%"></i></span></div>
+      </div>
+      <% }); %>
+    </div>
+  </div>
+
+  <div class="card" data-reveal style="--i:5">
+    <div class="card-h">
+      <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>Weekly Consumption</h3><p class="card-sub">Feed used per day</p></div>
+    </div>
+    <div class="card-b"><div class="chart"><canvas id="cCons"></canvas></div></div>
+  </div>
+</div>
+
+<div class="card" data-reveal style="--i:6">
+  <div class="card-h">
+    <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l2.5 6H5.5L8 2Z"/><path d="M6 8v9.5A4.5 4.5 0 0 0 10.5 22h3A4.5 4.5 0 0 0 18 17.5V8"/></svg>Daily Feed Log</h3><p class="card-sub">What was fed and how much</p></div>
+    <button class="btn btn-ghost btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Log feed</button>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Date</th><th>Group</th><th>Feed Type</th><th>Quantity</th><th>Cost</th><th>Given By</th></tr></thead>
+      <tbody>
+        <tr><td>25 Aug</td><td><span class="pill p-em"><span class="dot"></span>Milking</span></td><td>Concentrate 21%</td><td><strong class="num">140 kg</strong></td><td class="num">RWF 76,879</td><td>Jean</td></tr>
+        <tr><td>25 Aug</td><td><span class="pill p-bl"><span class="dot"></span>Dry</span></td><td>Green fodder</td><td><strong class="num">320 kg</strong></td><td class="num">RWF 41,397</td><td>Jean</td></tr>
+        <tr><td>25 Aug</td><td><span class="pill p-vi"><span class="dot"></span>Calves</span></td><td>Calf starter</td><td><strong class="num">45 kg</strong></td><td class="num">RWF 33,265</td><td>Marie</td></tr>
+        <tr><td>24 Aug</td><td><span class="pill p-em"><span class="dot"></span>Milking</span></td><td>Concentrate 21%</td><td><strong class="num">138 kg</strong></td><td class="num">RWF 75,844</td><td>Jean</td></tr>
+        <tr><td>24 Aug</td><td><span class="pill p-am"><span class="dot"></span>Dry</span></td><td>Hay + minerals</td><td><strong class="num">300 kg</strong></td><td class="num">RWF 44,354</td><td>Marie</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<nav class="bottomnav">
+  <a class="bn-item" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home</a>
+  <a class="bn-item" href="/herd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.4-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.6 4 3 5.5l7 7Z"/><path d="M3.5 12h4l1.5-2 2 4 1.5-2h4"/></svg>Herd</a>
+  <a class="bn-item" href="/milk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l2.5 6H5.5L8 2Z"/><path d="M6 8v9.5A4.5 4.5 0 0 0 10.5 22h3A4.5 4.5 0 0 0 18 17.5V8"/><path d="M9.5 13h5"/></svg>Milk</a>
+  <a class="bn-item active" href="/inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v-9a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 7.5v9a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>Stock</a>
+  <a class="bn-item" href="/sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Sales</a>
+</nav>
+
+<div class="overlay" id="m-stock">
+  <div class="modal">
+    <span class="handle"></span>
+    <div class="modal-h"><h3>Add / Reorder Stock</h3><button class="mclose" onclick="DP.closeModal('m-stock')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-b">
+      <div class="frow">
+        <div class="fgroup"><label>Item</label><select class="fin"><option>Green Fodder</option><option>Dairy Concentrate 21%</option><option>Calf Starter</option><option>Mastitis Antibiotics</option><option>FMD Vaccine</option><option>Minerals & Supplements</option></select></div>
+        <div class="fgroup"><label>Type</label><select class="fin"><option>Purchase (in)</option><option>Wastage (out)</option><option>Adjustment</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Quantity</label><input class="fin" type="number" placeholder="0" step="0.1"></div>
+        <div class="fgroup"><label>Unit</label><select class="fin"><option>kg</option><option>tons</option><option>units</option><option>doses</option><option>bags</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="fgroup"><label>Unit Cost (RWF)</label><input class="fin" type="number" placeholder="0" step="1"></div>
+        <div class="fgroup"><label>Supplier</label><input class="fin" type="text" placeholder="Optional"></div>
+      </div>
+      <div class="fgroup"><label>Notes</label><textarea class="fin" placeholder="Delivery notes…"></textarea></div>
+    </div>
+    <div class="modal-f"><button class="btn btn-ghost" onclick="DP.closeModal('m-stock')">Cancel</button><button class="btn btn-primary" onclick="DP.closeModal('m-stock');DP.toast('Stock updated')">Save</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/assets/app.js"></script>
+<script>
+window.addEventListener('load', function() {
+try {
+const consChart=new Chart(document.getElementById('cCons'),{type:'line',data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],datasets:[{label:'Fodder (kg)',data:[0,0,0,0,0,0,0],borderColor:'#C99A3C',backgroundColor:'rgba(201,154,60,.12)',fill:true,tension:.42,borderWidth:2.5,pointRadius:0,pointHoverRadius:5,pointHoverBackgroundColor:'#C99A3C',pointHoverBorderColor:'#fff',pointHoverBorderWidth:2},{label:'Concentrate (kg)',data:[0,0,0,0,0,0,0],borderColor:'#2E7DD1',backgroundColor:'rgba(46,125,209,.10)',fill:true,tension:.42,borderWidth:2.5,pointRadius:0,pointHoverRadius:5,pointHoverBackgroundColor:'#2E7DD1',pointHoverBorderColor:'#fff',pointHoverBorderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:DP.legend,tooltip:{...DP.tip,callbacks:{label:c=>' '+c.dataset.label+': '+c.parsed.y+' kg'}}},scales:DP.ax}});
+} catch(e) { console.error('cCons error:', e); }
+});
+</script>
+</body>
+</html>

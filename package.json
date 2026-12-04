@@ -1,0 +1,22 @@
+{
+  "name": "herdhub",
+  "version": "1.0.0",
+  "description": "Dairy Farm Management System",
+  "scripts": {
+    "dev": "nodemon server/index.js",
+    "start": "node server/index.js",
+    "seed": "node server/seed.js",
+    "migrate:postgres": "node server/migrate-sqlite-to-postgres.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "ejs": "^6.0.1",
+    "express": "^4.21.0",
+    "express-async-errors": "^3.1.1",
+    "pg": "^8.23.1",
+    "sql.js": "^1.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
