@@ -1,0 +1,39 @@
+Git version-control evidence
+============================
+
+Environment
+-----------
+Linux user: thg
+Hostname: THG
+Project directory: /home/thg/DEVOPS-CAT
+
+Repository setup
+----------------
+The local Git repository was initialized on branch main. The configured Git
+author identity was verified as M-I-Theogene
+(mbonimpatheogene15@gmail.com).
+
+The initial commit is:
+
+    2de23da Add HerdHub project baseline
+
+Its author was verified with:
+
+    git log -1 --format='Author: %an <%ae>%nCommit: %h %s'
+
+Branch workflow
+---------------
+A documentation branch was created:
+
+    git switch -c docs/git-workflow
+
+At the time of this evidence update, the current branch is
+docs/git-workflow. The feature change, commit, merge into main, and remote
+publication are still to be completed. Record their actual command output
+here after performing those steps; do not report them as complete before then.
+
+Remote repository
+-----------------
+No remote has yet been configured in this fresh local repository. The
+GitHub repository must be recreated and connected before remote publication
+can be demonstrated.
